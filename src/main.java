@@ -1,44 +1,34 @@
-
 public class TrainConsistApp {
 
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Passenger bogie capacities
-        int[] capacities = {72, 56, 24, 70, 60};
+        // Bogie IDs (can be empty to test exception)
+        String[] bogieIds = {"BG101", "BG205", "BG309"};
 
-        int n = capacities.length;
+        String searchId = "BG205";
 
-        // Bubble Sort Algorithm
-        for (int i = 0; i < n - 1; i++) {
+        // Fail-fast validation
+        if (bogieIds.length == 0) {
+            throw new IllegalStateException("Cannot perform search: No bogies available in the train.");
+        }
 
-            boolean swapped = false;
+        // Linear Search (can also use Binary Search if sorted)
+        boolean found = false;
 
-            for (int j = 0; j < n - i - 1; j++) {
-
-                if (capacities[j] > capacities[j + 1]) {
-
-                    // Swap
-                    int temp = capacities[j];
-                    capacities[j] = capacities[j + 1];
-                    capacities[j + 1] = temp;
-
-                    swapped = true;
-                }
-            }
-
-            // Optimization: stop if already sorted
-            if (!swapped) {
+        for (String id : bogieIds) {
+            if (id.equals(searchId)) {
+                found = true;
                 break;
             }
         }
 
-        // Display sorted capacities
-        System.out.println("Sorted Capacities:");
-
-        for (int cap : capacities) {
-            System.out.print(cap + " ");
+        // Display result
+        if (found) {
+            System.out.println("Bogie ID " + searchId + " found.");
+        } else {
+            System.out.println("Bogie ID " + searchId + " not found.");
         }
     }
 }
